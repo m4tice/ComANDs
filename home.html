@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Interactive visualization of the ComANDs BYD engineering workflow.">
+	<title>ComANDs | Workflow BYD</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<div class="app-shell">
+		<header class="topbar glass-panel">
+			<a class="brand" href="#" aria-label="ComANDs home">
+				<span class="brand-mark"><i class="bi bi-command" aria-hidden="true"></i></span>
+				<span>ComANDs</span>
+			</a>
+			<label class="search-box" for="workflow-search">
+				<i class="bi bi-search" aria-hidden="true"></i>
+				<input id="workflow-search" type="search" placeholder="Search workflow nodes" autocomplete="off">
+				<kbd>⌘ K</kbd>
+			</label>
+			<div class="header-actions">
+				<button class="icon-button" id="appearance-button" type="button" aria-label="Customize appearance" aria-expanded="false"><i class="bi bi-sliders2" aria-hidden="true"></i></button>
+				<button class="icon-button notification-button" type="button" aria-label="Notifications"><i class="bi bi-bell" aria-hidden="true"></i><span class="notification-dot"></span></button>
+				<button class="profile-button" type="button" aria-label="Open profile"><span>MC</span></button>
+			</div>
+		</header>
+
+		<nav class="side-nav glass-panel" aria-label="Primary navigation">
+			<div class="nav-items">
+				<a class="nav-button active" href="home.html" aria-label="Workflow" data-tooltip="Workflow"><i class="bi bi-diagram-3" aria-hidden="true"></i></a>
+				<a class="nav-button" href="nodes.html" aria-label="Nodes" data-tooltip="Nodes"><i class="bi bi-boxes" aria-hidden="true"></i></a>
+				<a class="nav-button" href="designer.html" aria-label="Designer" data-tooltip="Designer"><i class="bi bi-bezier2" aria-hidden="true"></i></a>
+				<button class="nav-button" type="button" aria-label="Documents" data-tooltip="Documents"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></button>
+				<button class="nav-button" type="button" aria-label="Settings" data-tooltip="Settings"><i class="bi bi-gear" aria-hidden="true"></i></button>
+			</div>
+			<button class="nav-button" type="button" aria-label="Sign out" data-tooltip="Sign out"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></button>
+		</nav>
+
+		<main class="workspace" id="workspace">
+			<section class="workflow-panel glass-panel" aria-labelledby="workflow-title">
+				<div class="workflow-heading">
+					<div>
+						<div class="eyebrow"><span class="live-dot"></span> Engineering workflow</div>
+						<div class="title-row"><h1 id="workflow-title">Workflow BYD</h1><span class="status-badge">Validated</span></div>
+						<p>ComANDs end-to-end configuration pipeline</p>
+					</div>
+					<button class="run-button" id="run-workflow" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Run workflow</span></button>
+				</div>
+
+				<div class="canvas-toolbar" aria-label="Canvas controls">
+					<div class="zoom-control">
+						<button type="button" data-zoom="out" aria-label="Zoom out"><i class="bi bi-dash-lg"></i></button>
+						<span id="zoom-value">100%</span>
+						<button type="button" data-zoom="in" aria-label="Zoom in"><i class="bi bi-plus-lg"></i></button>
+					</div>
+					<button class="tool-button" id="fit-canvas" type="button" aria-label="Fit workflow to view" title="Fit to view"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
+					<button class="tool-button" id="reset-canvas" type="button" aria-label="Reset canvas" title="Reset canvas"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+				</div>
+
+				<div class="workflow-viewport" id="workflow-viewport" tabindex="0" aria-label="Interactive workflow canvas. Drag to pan and use the mouse wheel to zoom.">
+					<div class="workflow-scene" id="workflow-scene">
+						<svg class="connections" viewBox="0 0 1500 760" preserveAspectRatio="none" aria-hidden="true">
+							<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs>
+							<g class="connection-lines">
+								<path d="M145 190 H230"></path><path d="M340 190 H420"></path><path d="M530 190 H930"></path>
+								<path d="M145 190 H185 V350 H505"></path><path d="M615 350 H705"></path><path d="M815 350 H875 V190 H930"></path>
+								<path d="M145 485 H505"></path><path d="M615 485 H705"></path><path d="M815 485 H875 V190 H930"></path>
+								<path d="M145 585 H185 V640 H230"></path><path d="M145 700 H185 V640 H230"></path><path d="M340 640 H420"></path><path d="M530 640 H875 V190 H930"></path>
+								<path d="M720 125 H825 V190 H930"></path><path d="M1040 190 H1090"></path><path d="M1040 190 H1080 V90 H1270"></path><path d="M1200 190 H1220 V400 H1240"></path>
+								<path d="M1190 400 H1240"></path><path d="M1350 400 H1380"></path><path d="M1490 400 H1495 V550 H1050 V400 H1080"></path>
+							</g>
+						</svg>
+						<div class="lane-label" style="left: 42px; top: 42px;"><span>01</span> Inputs</div>
+						<div class="lane-label" style="left: 230px; top: 42px;"><span>02</span> Development</div>
+						<div class="lane-label" style="left: 930px; top: 42px;"><span>03</span> Generated</div>
+						<div id="workflow-nodes"></div>
+						<div class="flow-note" style="left: 1160px; top: 540px;">Existing variables from PVER</div>
+					</div>
+					<div class="canvas-hint"><i class="bi bi-hand-index-thumb"></i> Drag to pan</div>
+				</div>
+			</section>
+
+			<aside class="details-panel glass-panel" id="details-panel" aria-hidden="true" aria-labelledby="details-title">
+				<div class="details-header"><span>Node details</span><button class="icon-button" id="close-details" type="button" aria-label="Close details"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+				<div class="details-content" id="details-content"></div>
+			</aside>
+		</main>
+
+		<footer class="statusbar glass-panel">
+			<div class="metric"><strong>12</strong><span>Steps</span></div><div class="metric"><strong>4</strong><span>Inputs</span></div>
+			<div class="metric"><strong>6</strong><span>Processes</span></div><div class="metric"><strong>2</strong><span>Outputs</span></div>
+			<div class="metric"><strong>12m 48s</strong><span>Duration</span></div><div class="footer-status"><span></span><strong id="footer-status-text">Ready to build</strong></div>
+		</footer>
+	</div>
+
+	<aside class="appearance-popover glass-panel" id="appearance-popover" aria-hidden="true">
+		<div class="popover-heading"><div><span>Appearance</span><small>Stored on this device</small></div><button class="icon-button" id="close-appearance" type="button" aria-label="Close appearance settings"><i class="bi bi-x-lg"></i></button></div>
+		<fieldset><legend>Accent color</legend><div class="swatches">
+			<button class="swatch active" type="button" data-accent="#f59e0b" style="--swatch: #f59e0b" aria-label="Amber"></button>
+			<button class="swatch" type="button" data-accent="#27c499" style="--swatch: #27c499" aria-label="Emerald"></button>
+			<button class="swatch" type="button" data-accent="#ef6a72" style="--swatch: #ef6a72" aria-label="Coral"></button>
+			<button class="swatch" type="button" data-accent="#70a7ff" style="--swatch: #70a7ff" aria-label="Blue"></button>
+		</div></fieldset>
+		<fieldset><legend>Background</legend><div class="background-options">
+			<button class="background-choice active" type="button" data-background="room"><span class="room-preview"></span>Studio</button>
+			<button class="background-choice" type="button" data-background="graphite"><span class="graphite-preview"></span>Graphite</button>
+		</div></fieldset>
+		<label class="upload-button" for="background-upload"><i class="bi bi-image"></i> Choose an image</label><input id="background-upload" type="file" accept="image/*" hidden>
+		<button class="text-button" id="reset-appearance" type="button">Reset appearance</button>
+	</aside>
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+	<script src="script.js"></script>
+</body>
+
+</html>

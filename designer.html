@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Compose semantic engineering workflows from reusable ComANDs nodes.">
+	<title>ComANDs | Designer</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="advanced.css">
+</head>
+<body>
+	<div class="app-shell">
+		<header class="topbar glass-panel">
+			<a class="brand" href="home.html" aria-label="ComANDs home"><span class="brand-mark"><i class="bi bi-command" aria-hidden="true"></i></span><span>ComANDs</span></a>
+			<div class="search-box" aria-label="Current module"><i class="bi bi-bezier2" aria-hidden="true"></i><span>Engineering Workflow Designer</span></div>
+			<div class="header-actions"><a class="icon-button" href="nodes.html" aria-label="Manage node templates" title="Manage node templates"><i class="bi bi-boxes" aria-hidden="true"></i></a><button class="profile-button" type="button" aria-label="Open profile"><span>MC</span></button></div>
+		</header>
+
+		<nav class="side-nav glass-panel" aria-label="Primary navigation">
+			<div class="nav-items">
+				<a class="nav-button" href="home.html" aria-label="Workflow" data-tooltip="Workflow"><i class="bi bi-diagram-3" aria-hidden="true"></i></a>
+				<a class="nav-button" href="nodes.html" aria-label="Nodes" data-tooltip="Nodes"><i class="bi bi-boxes" aria-hidden="true"></i></a>
+				<a class="nav-button active" href="designer.html" aria-label="Designer" data-tooltip="Designer"><i class="bi bi-bezier2" aria-hidden="true"></i></a>
+				<button class="nav-button" id="designer-settings-button" type="button" aria-label="Settings" data-tooltip="Settings" aria-expanded="false"><i class="bi bi-gear" aria-hidden="true"></i></button>
+				<button class="nav-button" type="button" aria-label="About" data-tooltip="About"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+			</div>
+			<a class="nav-button" href="home.html" aria-label="Back to workflow" data-tooltip="Back to workflow"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+		</nav>
+
+		<main class="workspace advanced-workspace">
+			<section class="page-panel glass-panel" aria-labelledby="designer-title">
+				<div class="page-heading">
+					<div><div class="eyebrow"><span class="live-dot"></span> Semantic model</div><h1 id="designer-title">Workflow Designer</h1><p>Compose nodes; connections are discovered automatically from Artifact names and Tool contracts.</p></div>
+					<div class="page-actions">
+						<div class="workflow-meta"><input id="workflow-name" type="text" aria-label="Workflow name" maxlength="80"><input id="workflow-version" type="text" aria-label="Workflow version" maxlength="20"></div>
+						<button class="secondary-action" id="load-workflow" type="button" title="Load saved workflow"><i class="bi bi-folder2-open"></i> Load</button>
+						<button class="primary-action" id="save-workflow" type="button"><i class="bi bi-floppy"></i> Save</button>
+						<button class="secondary-action" id="export-workflow" type="button" title="Export semantic JSON"><i class="bi bi-download"></i></button>
+						<label class="secondary-action file-action" title="Import semantic JSON"><i class="bi bi-upload"></i><input id="import-workflow" type="file" accept="application/json,.json" aria-label="Import workflow JSON"></label>
+					</div>
+				</div>
+
+				<div class="designer-layout" id="designer-layout">
+					<aside class="designer-sidebar"><h2>Node library</h2><p class="form-note">Click or drag a template onto the canvas.</p><div class="palette-list" id="palette-list"></div></aside>
+					<div class="designer-canvas-wrap">
+						<div class="designer-canvas" id="designer-canvas" tabindex="0" aria-label="Workflow designer canvas. Drag nodes to rearrange and drag empty space to pan.">
+							<div class="designer-scene" id="designer-scene">
+								<svg class="designer-edges" id="designer-edges" viewBox="0 0 1200 720" aria-hidden="true"><defs><marker id="designer-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="rgba(245, 158, 11, 0.9)"></path></marker></defs><g id="edge-paths"></g></svg>
+								<div id="designer-nodes"></div>
+							</div>
+						</div>
+						<div class="canvas-tools" aria-label="Designer canvas controls"><button id="designer-zoom-out" type="button" aria-label="Zoom out"><i class="bi bi-dash-lg"></i></button><output id="designer-zoom">100%</output><button id="designer-zoom-in" type="button" aria-label="Zoom in"><i class="bi bi-plus-lg"></i></button><button id="designer-fit" type="button" aria-label="Fit to view"><i class="bi bi-arrows-fullscreen"></i></button></div>
+					</div>
+					<div class="designer-inspector" id="designer-inspector">
+						<aside class="designer-details" id="designer-details" aria-hidden="true" inert>
+							<div class="details-heading"><h2>Node details</h2><button id="close-designer-details" type="button" aria-label="Close node details"><i class="bi bi-x-lg"></i></button></div>
+							<form class="form-stack" id="designer-node-form">
+								<input id="designer-node-id" type="hidden">
+								<label class="form-field">Name<input id="designer-node-name" type="text" required maxlength="60"></label>
+								<label class="form-field">Type<input id="designer-node-type" type="text" disabled></label>
+								<label class="form-field">Description<textarea id="designer-node-description" maxlength="300"></textarea></label>
+								<label class="form-field" id="designer-file-types-field">File types<input id="designer-node-file-types" type="text"></label>
+								<label class="form-field" id="designer-accepts-field">Accepts<input id="designer-node-accepts" type="text"></label>
+								<label class="form-field" id="designer-produces-field">Produces<input id="designer-node-produces" type="text"></label>
+								<label class="form-field">Owner metadata<input id="designer-node-owner" type="text"></label>
+								<div class="relationship-summary" id="relationship-summary"></div>
+								<div class="page-actions"><button class="primary-action" type="submit">Apply</button><button class="danger-action" id="delete-designer-node" type="button"><i class="bi bi-trash3"></i> Delete</button></div>
+							</form>
+						</aside>
+						<aside class="designer-settings" id="designer-settings" aria-hidden="true" inert>
+							<div class="details-heading"><div><h2>Designer settings</h2><p class="form-note">Stored on this device.</p></div><button id="close-designer-settings" type="button" aria-label="Close Designer settings"><i class="bi bi-x-lg"></i></button></div>
+							<div class="designer-setting-row">
+								<div><strong>Rounded 90 degree connections</strong><small>Switch between free curves and rounded rectangular routes.</small></div>
+								<button class="designer-switch" id="designer-route-toggle" type="button" role="switch" aria-checked="false" aria-label="Use rounded 90 degree connection routes"><span></span></button>
+							</div>
+						</aside>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="statusbar glass-panel"><div class="metric"><strong id="designer-node-count">0</strong><span>Nodes</span></div><div class="metric"><strong id="designer-edge-count">0</strong><span>Relationships</span></div><div class="metric"><strong>Automatic</strong><span>Edge mode</span></div><div class="footer-status"><span></span><strong id="designer-status">Model ready</strong></div></footer>
+	</div>
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+	<script src="workflow-model.js"></script>
+	<script src="designer.js"></script>
+</body>
+</html>

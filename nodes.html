@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Manage reusable ComANDs artifact and tool templates.">
+	<title>ComANDs | Nodes</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="advanced.css">
+</head>
+<body>
+	<div class="app-shell">
+		<header class="topbar glass-panel">
+			<a class="brand" href="home.html" aria-label="ComANDs home"><span class="brand-mark"><i class="bi bi-command" aria-hidden="true"></i></span><span>ComANDs</span></a>
+			<div class="search-box" aria-label="Current module"><i class="bi bi-boxes" aria-hidden="true"></i><span>Reusable node templates</span></div>
+			<div class="header-actions"><a class="icon-button" href="designer.html" aria-label="Open Designer" title="Open Designer"><i class="bi bi-bezier2" aria-hidden="true"></i></a><button class="profile-button" type="button" aria-label="Open profile"><span>MC</span></button></div>
+		</header>
+
+		<nav class="side-nav glass-panel" aria-label="Primary navigation">
+			<div class="nav-items">
+				<a class="nav-button" href="home.html" aria-label="Workflow" data-tooltip="Workflow"><i class="bi bi-diagram-3" aria-hidden="true"></i></a>
+				<a class="nav-button active" href="nodes.html" aria-label="Nodes" data-tooltip="Nodes"><i class="bi bi-boxes" aria-hidden="true"></i></a>
+				<a class="nav-button" href="designer.html" aria-label="Designer" data-tooltip="Designer"><i class="bi bi-bezier2" aria-hidden="true"></i></a>
+				<button class="nav-button" type="button" aria-label="Settings" data-tooltip="Settings"><i class="bi bi-gear" aria-hidden="true"></i></button>
+				<button class="nav-button" type="button" aria-label="About" data-tooltip="About"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+			</div>
+			<a class="nav-button" href="home.html" aria-label="Back to workflow" data-tooltip="Back to workflow"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+		</nav>
+
+		<main class="workspace advanced-workspace">
+			<section class="page-panel glass-panel" aria-labelledby="nodes-title">
+				<div class="page-heading">
+					<div><div class="eyebrow"><span class="live-dot"></span> Model library</div><h1 id="nodes-title">Node templates</h1><p>Define reusable Artifacts and Tools. Designer relationships are generated from these semantic properties.</p></div>
+					<div class="page-actions"><div class="segmented-control" aria-label="Filter templates"><button class="active" type="button" data-filter="all">All</button><button type="button" data-filter="artifact">Artifacts</button><button type="button" data-filter="tool">Tools</button></div><button class="primary-action" id="new-template" type="button"><i class="bi bi-plus-lg"></i> New node</button></div>
+				</div>
+
+				<div class="nodes-layout">
+					<div class="template-browser"><div class="template-grid" id="template-grid"></div></div>
+					<aside class="editor-panel" aria-labelledby="editor-title">
+						<h2 id="editor-title">Create node template</h2>
+						<form class="form-stack" id="template-form">
+							<input id="template-id" type="hidden">
+							<label class="form-field">Node type<select id="template-type"><option value="artifact">Artifact</option><option value="tool">Tool</option></select></label>
+							<label class="form-field">Name<input id="template-name" type="text" required maxlength="60" placeholder="e.g. CAN Matrix"></label>
+							<label class="form-field">Description<textarea id="template-description" maxlength="300" placeholder="What does this node represent?"></textarea></label>
+							<label class="form-field" id="file-types-field">File types<input id="template-file-types" type="text" placeholder=".dbc, .arxml"></label>
+							<label class="form-field" id="accepts-field" hidden>Accepts<input id="template-accepts" type="text" placeholder="DBC, CAN Matrix"></label>
+							<label class="form-field" id="produces-field" hidden>Produces<input id="template-produces" type="text" placeholder="ECUC, Documentation"></label>
+							<label class="form-field">Owner metadata<input id="template-owner" type="text" placeholder="Team or domain"></label>
+							<p class="form-note">Use comma-separated names for accepts, produces, and file types. Relationships are inferred from exact Artifact names.</p>
+							<div class="page-actions"><button class="primary-action" type="submit"><i class="bi bi-check-lg"></i> Save template</button><button class="secondary-action" id="clear-form" type="button">Clear</button></div>
+						</form>
+					</aside>
+				</div>
+			</section>
+		</main>
+
+		<footer class="statusbar glass-panel"><div class="metric"><strong id="template-total">0</strong><span>Templates</span></div><div class="metric"><strong id="artifact-total">0</strong><span>Artifacts</span></div><div class="metric"><strong id="tool-total">0</strong><span>Tools</span></div><div class="footer-status"><span></span><strong>Library ready</strong></div></footer>
+	</div>
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+	<script src="workflow-model.js"></script>
+	<script src="nodes.js"></script>
+</body>
+</html>
